@@ -4,6 +4,13 @@ import Base from '../layouts/Base.astro';
 import config from '../../config.json';
 import Img from '../components/ui/Img.astro';
 import '../styles/index.css';
+
+// Teste A/B do campo de convidados (ClickUp 17tn049n68x).
+//   A (controle): "/"  — campo aberto, como sempre foi.
+//   B (faixas):   "/b" — b.astro renderiza esta página com variant="B".
+// Toda submissão leva o campo oculto "Variante" (A ou B).
+const variant: 'A' | 'B' = Astro.props.variant === 'B' ? 'B' : 'A';
+const isB = variant === 'B';
 ---
 
 <Base
@@ -11,6 +18,7 @@ import '../styles/index.css';
   description="Tenha uma das paisagens mais deslumbrantes do litoral norte como cenário do seu casamento. Praia de Juqueí, São Sebastião. Destination wedding."
   ogImage="/images/og-index.jpg"
   canonical="https://eventos.juqybeachhouse.com.br/"
+  noIndex={isB}
 >
 <!-- ===== HERO ===== -->
 <header class="hero" id="top">
@@ -284,6 +292,7 @@ import '../styles/index.css';
         <label for="lead-form_website">Deixe este campo em branco</label>
         <input type="text" id="lead-form_website" name="website" tabindex="-1" autocomplete="off" />
       </div>
+      <input type="hidden" name="Variante" value={variant} />
       <div id="leadFormGrid">
         <div class="fgrid">
           <div class="field"><label for="Nome">Nome</label><input id="Nome" name="Nome" type="text" required /></div>
@@ -294,7 +303,21 @@ import '../styles/index.css';
           <div class="field"><label for="data-evento">Data do evento</label><input id="data-evento" name="Data do evento" type="text" placeholder="dd/mm/aaaa" data-datepicker /></div>
         </div>
         <div class="fgrid" style="margin-top:22px">
-          <div class="field"><label for="Convidados">Número de pessoas</label><input id="Convidados" name="Convidados" type="number" min="1" /></div>
+          {isB ? (
+            <div class="field">
+              <label for="Faixa de convidados">Número de pessoas</label>
+              <select id="Faixa de convidados" name="Faixa de convidados" data-guest-range>
+                <option value="">Selecione</option>
+                <option>80 a 100</option>
+                <option>101 a 150</option>
+                <option>151 a 180</option>
+                <option>Outro número</option>
+              </select>
+              <input id="Convidados" name="Convidados" type="number" min="1" placeholder="Digite o número de pessoas" aria-label="Número de pessoas" hidden />
+            </div>
+          ) : (
+            <div class="field"><label for="Convidados">Número de pessoas</label><input id="Convidados" name="Convidados" type="number" min="1" /></div>
+          )}
           <div class="field"><label for="Tipo de evento">Tipo de evento</label>
             <select id="Tipo de evento" name="Tipo de evento">
               <option value="">Selecione</option>
@@ -391,6 +414,7 @@ import '../styles/index.css';
           <label for="wa_hp">Deixe em branco</label>
           <input type="text" id="wa_hp" name="website" tabindex="-1" autocomplete="off" />
         </div>
+        <input type="hidden" name="Variante" value={variant} />
         <div id="waFormGrid">
           <div id="waStep1" class="wa-step">
             <p class="wa-step-label">Etapa 1 de 2 — Dados de contato</p>
@@ -415,7 +439,20 @@ import '../styles/index.css';
               </select>
             </div>
             <div class="wa-field"><input name="Data do evento" type="text" placeholder="Data do evento" data-datepicker /></div>
-            <div class="wa-field"><input name="Convidados" type="number" min="1" placeholder="Nº de convidados" /></div>
+            {isB ? (
+              <div class="wa-field">
+                <select name="Faixa de convidados" data-guest-range>
+                  <option value="">Nº de convidados</option>
+                  <option>80 a 100</option>
+                  <option>101 a 150</option>
+                  <option>151 a 180</option>
+                  <option>Outro número</option>
+                </select>
+                <input name="Convidados" type="number" min="1" placeholder="Digite o número de pessoas" aria-label="Número de pessoas" style="margin-top:8px" hidden />
+              </div>
+            ) : (
+              <div class="wa-field"><input name="Convidados" type="number" min="1" placeholder="Nº de convidados" /></div>
+            )}
             <button type="submit" class="wa-submit-btn">
               <span class="btn-text">Enviar solicitação</span>
               <span class="btn-loading" style="display:none">Enviando…</span>
@@ -472,6 +509,30 @@ import '../styles/index.css';
   }
 
   document.querySelectorAll<HTMLInputElement>('[data-mask="phone"]').forEach(applyPhoneMask);
+
+  // ===== Teste A/B (variante B): faixa de convidados =====
+  // O campo numérico "Convidados" continua sendo o que chega ao n8n/VOE/planilha:
+  //   - faixa escolhida   -> recebe o INÍCIO da faixa (80, 101 ou 151); o texto da faixa vai em "Faixa de convidados"
+  //   - "Outro número"    -> o campo aparece e o número digitado segue como está (a exceção continua chegando)
+  //   - nada selecionado  -> os dois campos seguem vazios (o campo não é obrigatório)
+  const GUEST_RANGE_START: Record<string, string> = { '80 a 100': '80', '101 a 150': '101', '151 a 180': '151' };
+  document.querySelectorAll<HTMLSelectElement>('select[data-guest-range]').forEach((sel) => {
+    const num = sel.closest('form')?.querySelector<HTMLInputElement>('input[name="Convidados"]');
+    if (!num) return;
+    const sync = (fromUser: boolean) => {
+      if (sel.value === 'Outro número') {
+        num.hidden = false;
+        num.value = '';
+        if (fromUser) num.focus();
+      } else {
+        num.hidden = true;
+        num.value = GUEST_RANGE_START[sel.value] ?? '';
+      }
+    };
+    sel.addEventListener('change', () => sync(true));
+    sync(false);
+  });
+
   initForms();
 
   // ===== WA POPUP =====

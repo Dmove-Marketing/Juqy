@@ -75,8 +75,12 @@ Field `name` attributes must use capitalized Portuguese labels to match the n8n 
 | Event date | `Data do evento` |
 | Guest count | `Convidados` |
 | Free text | `Mensagem` |
+| A/B test variant (hidden, always sent) | `Variante` (`A` or `B`) |
+| Guest range (variant B only) | `Faixa de convidados` (`80 a 100`, `101 a 150`, `151 a 180`, `Outro número`) |
 
 The honeypot field must be `name="website"` and stay hidden.
+
+**A/B test of the guest field** (ClickUp `17tn049n68x`): `/` is variant A (open number field) and `/b` is variant B (range select), rendered by `src/pages/b.astro` reusing `index.astro` with `variant="B"` (B is `noindex`). In B, `Convidados` receives the **start of the chosen range** (80, 101 or 151) or the number typed under "Outro número"; the range text goes in `Faixa de convidados`. To end the test, delete `src/pages/b.astro` and the `isB` branches in `index.astro`.
 
 `forms.ts` automatically appends these computed keys to every payload:
 

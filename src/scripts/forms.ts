@@ -1,6 +1,7 @@
 const PAGE_LABELS: Record<string, string> = {
   '/':                     'casamentos',
   '/casamentos':           'casamentos',
+  '/b':                    'casamentos', // variante B do teste A/B: a Fonte continua "casamentos"; a variante vai em "Variante"
   '/eventos-corporativos': 'eventos-corporativos',
   '/debutantes':           'debutantes',
   '/aniversarios':         'aniversarios',

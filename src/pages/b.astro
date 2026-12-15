@@ -1,0 +1,11 @@
+---
+// Variante B do teste A/B do campo de convidados (ClickUp 17tn049n68x).
+// Reaproveita a página principal (index.astro) trocando só o campo de convidados por faixas.
+// A página fica com noindex (definido em index.astro quando variant="B").
+import Index from './index.astro';
+// O CSS importado no frontmatter de uma página só acompanha a rota dela; como index.astro aqui
+// é usado como componente, o CSS da LP precisa ser importado de novo.
+import '../styles/index.css';
+---
+
+<Index variant="B" />
