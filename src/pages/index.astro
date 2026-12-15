@@ -274,8 +274,8 @@ const isB = variant === 'B';
   <div class="wrap form-card">
     <div class="center">
       <p class="eyebrow reveal">Contato</p>
-      <h2 class="section-title center reveal d1">Estamos prontos para fazer parte da sua história.</h2>
-      <p class="lead center reveal d2" style="margin-top:20px">Preencha o formulário para receber nosso contato.</p>
+      <h2 class="section-title center reveal d1">{isB ? 'Vamos planejar seu casamento?' : 'Estamos prontos para fazer parte da sua história.'}</h2>
+      <p class="lead center reveal d2" style="margin-top:20px">{isB ? 'Preencha o formulário para que nossa equipe possa entrar em contato.' : 'Preencha o formulário para receber nosso contato.'}</p>
     </div>
     <form
       id="leadForm"
