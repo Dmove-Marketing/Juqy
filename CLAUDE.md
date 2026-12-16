@@ -26,6 +26,9 @@ This is an **Astro static site** (output: `static`) used as a client landing-pag
 - **`src/scripts/forms.ts`** — form submission logic. Reads `data-submit-url`, `data-project`, `data-grid-id`, `data-success-id` from the `<form>` element. Handles honeypot, loading state, GTM push (`form_start`, `form_submit`, `form_error`), success state reveal, and redirect. Attaches tracking data from `sessionStorage` (UTMs, click IDs) to every payload.
 - **`src/scripts/smooth-scroll.ts`** — Lenis smooth scroll; exposes instance as `window.__lenis`.
 - **`src/components/tracking/UTMCapture.astro`** — captures UTM params and click IDs into `sessionStorage` key `dmove_tracking`; called automatically by `Base.astro` when `config.tracking.enabled` is true.
+- **`src/pages/bio.astro`** — página `/bio` (link da bio do Instagram): hero com a imagem da cerimônia, botões Facebook/Endereço (Google Maps), o mesmo formulário da LP e o mini chat de WhatsApp. Estilos em `src/styles/bio.css`, que reaproveita tokens, hero e `.wa-*` do `index.css`. Não usa `index.js` (carrossel/lightbox) nem o campo `Variante`. A `Fonte` do lead sai como `Landing page/bio`. Cliques nos botões geram `cta_click` via `data-cta`.
+- **`src/components/ui/WhatsAppMiniChat.astro`** — botão flutuante + mini chat de WhatsApp em 2 etapas (mesmo visual/IDs da LP), enviando ao webhook do `lead-form`. Qualquer elemento com `[data-open-chat]` abre o chat. Sem `whatsapp_popup.phone` no `config.json` ele só captura o lead (não abre o WhatsApp).
+- **`src/scripts/form-ui.ts`** — `initPhoneMasks()` e `initDatepickers()` (flatpickr pt-BR), compartilhados pela BIO e pelo mini chat. A LP (`index.astro`) ainda mantém a própria cópia.
 
 ### UI components (`src/components/ui/`)
 

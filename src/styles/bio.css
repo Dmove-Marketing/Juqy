@@ -1,0 +1,79 @@
+/* Página BIO (link da bio do Instagram)
+   Carregada depois de index.css: reaproveita tokens (--sand, --title…), o hero (.hero*) e os estilos do chat (.wa-*). */
+
+/* ===== HERO EM COLUNA ÚNICA ===== */
+/* altura menor que a tela cheia: o início do formulário já aparece logo abaixo dos botões */
+.bio{
+  flex-direction:column;align-items:center;justify-content:center;
+  min-height:min(100dvh,640px);
+  padding-top:clamp(40px,7vh,88px);
+}
+.bio .hero-bg img{height:100%;object-position:50% 40%}
+.bio .hero-overlay{
+  background:linear-gradient(180deg,rgba(18,26,46,.52) 0%,rgba(18,26,46,.38) 40%,rgba(12,18,36,.8) 100%);
+}
+.bio .hero-inner{
+  width:100%;max-width:520px;flex:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-bottom:clamp(24px,4vh,40px);
+}
+.bio .hero-logo{margin-bottom:clamp(24px,4vh,36px)}
+.bio .hero-inner h1{
+  font-size:clamp(1.55rem,5.6vw,2.2rem);line-height:1.25;letter-spacing:.02em;
+}
+.bio .hero-divider{margin:22px auto}
+.bio-sub{
+  font-family:'Outfit',system-ui,sans-serif;letter-spacing:0;
+  font-size:clamp(.98rem,3.6vw,1.12rem);line-height:1.55;font-weight:300;
+  color:rgba(255,255,255,.95);max-width:34ch;margin-inline:auto;
+  text-shadow:0 1px 16px rgba(0,0,0,.5);
+}
+
+/* entrada suave (CSS puro: o conteúdo nunca fica escondido se o JS falhar) */
+@keyframes bio-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.bio-in{animation:bio-up 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * .1s)}
+@media(prefers-reduced-motion:reduce){.bio-in{animation:none}}
+
+/* ===== BOTÕES ===== */
+.bio-links{display:grid;gap:14px;width:100%;margin-top:clamp(28px,5vh,40px)}
+.bio-btn{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  width:100%;min-height:60px;padding:12px 26px;border-radius:40px;
+  border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  color:#fff;cursor:pointer;text-decoration:none;
+  font-family:'Outfit',system-ui,sans-serif;font-size:.82rem;font-weight:400;
+  letter-spacing:.2em;text-transform:uppercase;line-height:1.3;
+  transition:background .4s,border-color .4s,transform .4s,box-shadow .4s;
+}
+.bio-btn:hover{
+  background:var(--sand);border-color:var(--sand);
+  transform:translateY(-2px);box-shadow:0 12px 30px rgba(176,141,87,.3);
+}
+.bio-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.bio-btn svg{flex:0 0 auto;width:22px;height:22px}
+.bio-btn .ln{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bio-btn-txt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0}
+.bio-btn-txt small{
+  display:block;margin-top:3px;
+  font-size:.76rem;letter-spacing:.02em;text-transform:none;font-weight:300;line-height:1.4;opacity:.92;
+}
+
+/* ===== RODAPÉ ===== */
+.bio-foot{
+  position:relative;z-index:2;width:100%;background:var(--sea);
+  padding:34px var(--gut) 30px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:.78rem;color:rgba(205,212,207,.8);text-align:center;
+}
+.bio-by{display:inline-flex;align-items:center;gap:8px}
+.bio-foot img{height:36px;width:auto}
+
+/* em telas pequenas o botão flutuante do WhatsApp não cobre os créditos */
+@media(max-width:600px){
+  .bio-foot{padding-bottom:92px}
+}
+@media(max-width:420px){
+  .bio-btn{padding-inline:20px;gap:14px;letter-spacing:.16em}
+  .bio-foot{padding-bottom:82px}
+}

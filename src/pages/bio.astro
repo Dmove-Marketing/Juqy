@@ -1,0 +1,155 @@
+---
+// Página BIO — link da bio do Instagram da Juqy Beach House.
+// Reaproveita o hero, os tokens, o formulário e o mini chat de WhatsApp da landing principal (index.astro).
+// A "Fonte" do lead vem como "Landing page/bio" (PAGE_LABELS em src/scripts/forms.ts).
+import Base from '../layouts/Base.astro';
+import config from '../../config.json';
+import Img from '../components/ui/Img.astro';
+import WhatsAppMiniChat from '../components/ui/WhatsAppMiniChat.astro';
+import { getImage } from 'astro:assets';
+import heroImage from '../assets/images/bio-cerimonia-beira-mar.png';
+import '../styles/index.css';
+import '../styles/bio.css';
+
+const SITE = 'https://eventos.juqybeachhouse.com.br';
+const FACEBOOK_URL = 'https://www.facebook.com/JUQYBEACHHOUSE/?locale=pt_BR';
+const ADDRESS = 'Av. Mãe Bernarda, 2013 - Juquehy, São Sebastião - SP, 11623-304';
+const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
+
+// Imagem de compartilhamento (Open Graph): JPG 1200px gerado no build, com URL absoluta.
+const og = await getImage({ src: heroImage, format: 'jpg', width: 1200, quality: 80 });
+const ogImage = `${SITE}${og.src}`;
+---
+
+<Base
+  title="Juqy Beach House — Espaço pé na areia para eventos | Praia de Juqueí"
+  description="Um espaço pé na areia, feito para eventos extraordinários. Celebre com estrutura completa e hospedagem à beira-mar na Praia de Juqueí, São Sebastião."
+  ogImage={ogImage}
+  canonical={`${SITE}/bio`}
+>
+<main>
+  <!-- ===== HERO + BOTÕES ===== -->
+  <header class="hero bio" id="top">
+    <div class="hero-bg">
+      <Img
+        src="bio-cerimonia-beira-mar.png"
+        alt="Cerimônia de casamento à beira-mar na Praia de Juqueí"
+        width={1537}
+        height={1023}
+        quality={75}
+        priority
+      />
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-inner">
+      <img src="https://media.dmove.com.br/clients/juqybeach/photos/juqy-logo.webp" alt="Juqy Beach House" class="hero-logo bio-in" style="--i:0" loading="eager" />
+      <h1 class="bio-in" style="--i:1">Um espaço pé na areia, feito para eventos extraordinários</h1>
+      <div class="hero-divider bio-in" style="--i:2"></div>
+      <h2 class="bio-sub bio-in" style="--i:2">Celebre com estrutura completa e a hospedagem à beira-mar</h2>
+
+      <nav class="bio-links" aria-label="Links da Juqy Beach House">
+        <a class="bio-btn bio-in" style="--i:3" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" data-cta="bio-facebook">
+          <svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8.5A.5.5 0 0 1 14.5 8"/></svg>
+          <span class="bio-btn-txt">Facebook</span>
+        </a>
+
+        <a class="bio-btn bio-in" style="--i:4" href={MAPS_URL} target="_blank" rel="noopener noreferrer" data-cta="bio-endereco">
+          <svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span class="bio-btn-txt">Endereço<small>{ADDRESS}</small></span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== FORMULÁRIO ===== -->
+  <section id="contato" class="form-sec pad">
+    <div class="wrap form-card">
+      <div class="center">
+        <p class="eyebrow">Contato</p>
+        <h2 class="section-title center">Estamos prontos para fazer parte da sua história.</h2>
+        <p class="lead center" style="margin-top:20px">Preencha o formulário para receber nosso contato.</p>
+      </div>
+      <form
+        id="leadForm"
+        novalidate
+        data-form-id="lead-form"
+        data-project={config.project_slug}
+        data-submit-url={config.forms['lead-form'].webhooks[0]}
+        data-redirect={config.forms['lead-form'].redirect_on_success}
+        data-grid-id="leadFormGrid"
+        data-success-id="formSuccess"
+      >
+        <div class="hp-field" aria-hidden="true">
+          <label for="lead-form_website">Deixe este campo em branco</label>
+          <input type="text" id="lead-form_website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        <div id="leadFormGrid">
+          <div class="fgrid">
+            <div class="field"><label for="Nome">Nome</label><input id="Nome" name="Nome" type="text" required autocomplete="name" /></div>
+            <div class="field"><label for="WhatsApp">WhatsApp</label><input id="WhatsApp" name="WhatsApp" type="text" inputmode="tel" required data-mask="phone" autocomplete="tel" /></div>
+          </div>
+          <div class="fgrid" style="margin-top:22px">
+            <div class="field"><label for="E-mail">E-mail</label><input id="E-mail" name="E-mail" type="email" required autocomplete="email" /></div>
+            <div class="field"><label for="data-evento">Data do evento</label><input id="data-evento" name="Data do evento" type="text" placeholder="dd/mm/aaaa" data-datepicker /></div>
+          </div>
+          <div class="fgrid" style="margin-top:22px">
+            <div class="field"><label for="Convidados">Número de pessoas</label><input id="Convidados" name="Convidados" type="number" min="1" /></div>
+            <div class="field"><label for="Tipo de evento">Tipo de evento</label>
+              <select id="Tipo de evento" name="Tipo de evento">
+                <option value="">Selecione</option>
+                <option>Bodas</option>
+                <option>Casamento</option>
+                <option>Confraternização social</option>
+                <option>Outros</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-top:22px"><label for="Mensagem">Detalhes adicionais</label><textarea id="Mensagem" name="Mensagem"></textarea></div>
+          <button class="btn" type="submit">
+            <span class="btn-text">Enviar solicitação</span>
+            <span class="btn-loading" style="display:none;">Enviando...</span>
+          </button>
+        </div>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <p class="serif">Recebemos sua solicitação ✦</p>
+        <p class="lead center">Obrigado pelo contato. Em breve nossa equipe retornará para começar a planejar a sua celebração na Juqy Beach House.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== CRÉDITOS ===== -->
+<footer class="bio-foot">
+  <span>© 2026 Juqy Beach House. Todos os direitos reservados.</span>
+  <span class="bio-by">Desenvolvido por <a href="https://www.dmove.com.br" target="_blank" rel="noopener"><img src="https://media.dmove.com.br/clients/dmove/photos/logo-dmove.webp" alt="Dmove Marketing" loading="lazy" /></a></span>
+</footer>
+
+<!-- ===== MINI CHAT WHATSAPP ===== -->
+<WhatsAppMiniChat />
+</Base>
+
+<script>
+  import { initForms } from '../scripts/forms.ts';
+  import { initPhoneMasks, initDatepickers } from '../scripts/form-ui.ts';
+
+  // O mini chat cuida dos próprios campos; aqui só o formulário da página.
+  const leadForm = document.getElementById('leadForm');
+  if (leadForm) {
+    initPhoneMasks(leadForm);
+    initDatepickers(leadForm);
+  }
+  initForms();
+
+  // Eventos cta_click no padrão de docs/tracking-standard.md (sem puxar o GSAP do animations.ts)
+  document.querySelectorAll<HTMLElement>('[data-cta]').forEach((el) => {
+    el.addEventListener('click', () => {
+      (window as any).dataLayer?.push({
+        event: 'cta_click',
+        cta_id: el.getAttribute('data-cta'),
+        cta_text: el.textContent?.replace(/\s+/g, ' ').trim(),
+      });
+    });
+  });
+</script>
