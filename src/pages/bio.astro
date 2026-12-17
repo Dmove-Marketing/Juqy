@@ -12,6 +12,7 @@ import '../styles/index.css';
 import '../styles/bio.css';
 
 const SITE = 'https://eventos.juqybeachhouse.com.br';
+const MAIN_SITE_URL = 'https://juqybeachhouse.com.br/';
 const FACEBOOK_URL = 'https://www.facebook.com/JUQYBEACHHOUSE/?locale=pt_BR';
 const ADDRESS = 'Av. Mãe Bernarda, 2013 - Juquehy, São Sebastião - SP, 11623-304';
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
@@ -49,12 +50,17 @@ const ogImage = `${SITE}${og.src}`;
       <h2 class="bio-sub bio-in" style="--i:2">Celebre com estrutura completa e a hospedagem à beira-mar</h2>
 
       <nav class="bio-links" aria-label="Links da Juqy Beach House">
-        <a class="bio-btn bio-in" style="--i:3" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" data-cta="bio-facebook">
+        <a class="bio-btn bio-in" style="--i:3" href={MAIN_SITE_URL} target="_blank" rel="noopener noreferrer" data-cta="bio-site">
+          <svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+          <span class="bio-btn-txt">Site</span>
+        </a>
+
+        <a class="bio-btn bio-in" style="--i:4" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" data-cta="bio-facebook">
           <svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8.5A.5.5 0 0 1 14.5 8"/></svg>
           <span class="bio-btn-txt">Facebook</span>
         </a>
 
-        <a class="bio-btn bio-in" style="--i:4" href={MAPS_URL} target="_blank" rel="noopener noreferrer" data-cta="bio-endereco">
+        <a class="bio-btn bio-in" style="--i:5" href={MAPS_URL} target="_blank" rel="noopener noreferrer" data-cta="bio-endereco">
           <svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
           <span class="bio-btn-txt">Endereço<small>{ADDRESS}</small></span>
         </a>
