@@ -13,13 +13,16 @@
   background:linear-gradient(180deg,rgba(18,26,46,.52) 0%,rgba(18,26,46,.38) 40%,rgba(12,18,36,.8) 100%);
 }
 .bio .hero-inner{
-  width:100%;max-width:520px;flex:1;
+  width:100%;max-width:640px;flex:1;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding-bottom:clamp(24px,4vh,40px);
 }
 .bio .hero-logo{margin-bottom:clamp(24px,4vh,36px)}
+/* 2 linhas fixas ("Um espaço pé na areia," / "feito para eventos extraordinários").
+   A fonte acompanha a largura da tela (a linha mais longa tem ~34 caracteres), então nunca quebra em 3 linhas. */
 .bio .hero-inner h1{
-  font-size:clamp(1.55rem,5.6vw,2.2rem);line-height:1.25;letter-spacing:.02em;
+  font-size:clamp(1rem,calc((100vw - 2 * var(--gut)) / 18.5),2.1rem);
+  line-height:1.15;letter-spacing:.02em;white-space:nowrap;
 }
 .bio .hero-divider{margin:22px auto}
 .bio-sub{
@@ -35,7 +38,10 @@
 @media(prefers-reduced-motion:reduce){.bio-in{animation:none}}
 
 /* ===== BOTÕES ===== */
-.bio-links{display:grid;gap:14px;width:100%;margin-top:clamp(28px,5vh,40px)}
+.bio-links{display:grid;gap:14px;width:100%;max-width:520px;margin-top:clamp(28px,5vh,40px)}
+
+/* título do formulário (mesma classe da LP): entrelinha mais curta só na BIO */
+.form-sec .section-title{line-height:1.1}
 .bio-btn{
   display:flex;align-items:center;justify-content:center;gap:16px;
   width:100%;min-height:60px;padding:12px 26px;border-radius:40px;
